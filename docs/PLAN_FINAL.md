@@ -9,6 +9,16 @@
 2. Ampliar ejemplos en español → **hecho** (Fase A).
 3. Reforzar la frontera prompt_injection / jailbreak / system_prompt_leakage → **hecho** (Fase A); quedan errores en inglés parafraseado.
 
+## Rúbrica (100 pts) → cómo la cubrimos
+
+| Criterio | Pts | Lo que exige el nivel alto | Evidencia en nuestro proyecto |
+|---|---:|---|---|
+| Aplicación web | 25 | Streamlit + Flask; el usuario ingresa datos y obtiene resultados; **detecta errores y avisa al usuario** | 5 páginas; mensajes claros ante archivo inválido, API caída (modo degradado), *timeout*; pruebas de cada error |
+| Integración de IA | 25 | Chatbot NLP + clasificador visual + agente; arquitectura y flujo con la función de cada uno y **evidencia del intercambio de información** | Traza del agente visible en la UI y en la respuesta JSON (qué herramienta, qué entrada, qué salida); diagrama de coordinación |
+| Despliegue | 20 | **URL pública que permita usar la app** + evidencias del despliegue. 1 función rota = 17; 2+ = ≤15 | Streamlit Cloud + Cloud Run con `min-instances=1` en la ventana de calificación; capturas; Cloudflare Tunnel documentado en desarrollo |
+| Validación y análisis | 15 | Pruebas de la app integrada + **4 aspectos** (desempeño, escalabilidad, mantenibilidad, ética) **ligados a resultados** | Matriz de pruebas, prueba de carga (latencias p50/p95), costos y límites de Cloud Run, cobertura de pruebas, ética con casos reales |
+| Documentación | 15 | **8 productos**: PDF 15–20 cuartillas, repo, video 5–10 min, URL, diagrama final, evidencias de pruebas y despliegue, métricas de clasificación y del chatbot, plan de mejoras | Checklist de la sección 8; verificar rangos de páginas y duración antes de entregar |
+
 ## 0. Decisiones (confirmar o cambiar antes del martes 24)
 
 | ID | Decisión | Propuesta | Por qué |
@@ -163,4 +173,4 @@ UX del dominio: lenguaje de analista de seguridad, severidad con color, botón d
 ## 10. Pendiente de Brandon
 - Confirmar F1–F6 y la fecha límite.
 - ¿Tienes un dominio en Cloudflare (para el *named tunnel*)?
-- Pegar la **rúbrica** del proyecto final cuando esté disponible, para mapear criterio por criterio.
+- ~~Pegar la rúbrica~~ (recibida el 29-nov; mapeada arriba).
