@@ -73,3 +73,18 @@ Chat con imagen: `analiza esta imagen: ruta/foto.jpg`.
 **Resultados:** clasificador de intenciones F1 macro 0.809 (prueba interna), F1 0.835 en deepset; CNN 0.915 de exactitud en prueba sintética y 0.773 en 22 fotos reales; cascada 0.864 de exactitud de riesgo en las mismas fotos.
 
 **Datos y declaraciones:** los ejemplos propios usan plantillas redactadas con ayuda de IA; 9 de las 22 imágenes reales de evaluación son de ataque generadas con IA (`fuente=generada_ia`). Las fotos con datos personales no se publican (`data/imagenes_reales/privadas/` está en `.gitignore`).
+
+
+## Proyecto final (rama `final`): agente, API Flask y aplicación web
+
+```
+Usuario ──► Streamlit (Community Cloud) ──► API Flask en Docker (Cloud Run) ──► Agente híbrido ──► NLP · CNN · OCR/QR · KB
+```
+```bash
+pip install -r requirements-api.txt pytest streamlit requests
+python -m pytest -q                                   # 99 pruebas
+API_KEY=dev PRECARGAR=1 python -m api.app              # API local en :8080
+API_URL=http://localhost:8080 API_KEY=dev streamlit run app/streamlit_app.py
+python scripts/pruebas_funcionales.py --url http://localhost:8080 --key dev
+```
+Despliegue en GCP y Cloudflare Tunnel: `docs/final/despliegue.md`. Plan y rúbrica: `docs/PLAN_FINAL.md`.

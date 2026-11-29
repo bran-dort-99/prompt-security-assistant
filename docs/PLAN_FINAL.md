@@ -84,14 +84,14 @@ UX del dominio: lenguaje de analista de seguridad, severidad con color, botón d
 - [ ] Correr `python -m src.nlp.evaluar_final` y `python -m src.nlp.clasificador_texto` en el Mac (con red) para deepset y deepset ofuscado.
 
 ### Fase B — Agente + API (mié 25 – jue 26)
-- [ ] `src/agente/`: estado, registro de herramientas, capa reactiva, planificador, re-planificación, traza.
-- [ ] `api/app.py` (Flask): rutas, API key, validaciones, manejo de errores, logs JSON, `/metrics`.
-- [ ] Pruebas: unitarias del agente, `pytest` de la API con el *test client*, casos de error.
+- [x] `src/agente/`: capa reactiva, planificador con re-planificación, traza por paso, contexto en el cliente (API *stateless*).
+- [x] `api/app.py` (Flask): 6 rutas, API key, 413/415/400/401/404/429/500 en JSON con `request_id`, logs JSON, `/metrics`, precarga de modelos.
+- [x] Pruebas: 11 del agente + 14 de la API (99 en total, en verde). Pruebas funcionales 24/24 y carga local (`evidencias/final/*_local.*`).
 - [ ] QR sin fondo en el generador sintético + reentrenar CNN (≈5 min) + evaluar modo `--estricto` en reales.
 
 ### Fase C — Web + despliegue (vie 27 – dom 29)
-- [ ] `app/streamlit_app.py` con las 5 páginas; cliente HTTP con *timeouts*, reintentos y modo degradado.
-- [ ] `Dockerfile` (torch CPU, gunicorn) + despliegue en Cloud Run (`gcloud run deploy --source .`), API key en Secret Manager, *uptime check* + alerta por correo, presupuesto con alerta de US$10.
+- [x] `app/streamlit_app.py` (5 pestañas), cliente con *timeouts*, reintentos y modo degradado probado.
+- [x] `Dockerfile`, `.gcloudignore`, guía `docs/final/despliegue.md`. - [ ] **Brandon:** despliegue en Cloud Run (`gcloud run deploy --source .`), API key en Secret Manager, *uptime check* + alerta por correo, presupuesto con alerta de US$10.
 - [ ] Respaldo/desarrollo: Flask local + `cloudflared` (*quick tunnel*), con capturas.
 - [ ] Desplegar en Streamlit Community Cloud con `API_URL` y `API_KEY` en *secrets*.
 - [ ] Capturas de despliegue (Cloudflare, Streamlit Cloud, URL pública funcionando).
