@@ -14,8 +14,11 @@ Comandos para macOS (zsh). **No pegues comentarios `#` en la misma línea que un
 gcloud auth login
 gcloud projects create prompt-security-bdop --name="Prompt Security"
 gcloud config set project prompt-security-bdop
-gcloud config set run/region us-central1
+gcloud config set run/region northamerica-south1
+gcloud config set builds/region northamerica-south1
 ```
+Región: **northamerica-south1 (Querétaro)**, precio Tier 1 en Cloud Run (igual que us-central1). Si algún paso falla por región (Cloud Build o Artifact Registry), repite con `us-central1`.
+
 En la consola: **Facturación → vincular la cuenta de prueba (US$300)** al proyecto y **Presupuestos → US$10 con alerta por correo**.
 
 ```bash

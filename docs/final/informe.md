@@ -180,7 +180,7 @@ La interfaz (`app/streamlit_app.py`) es un cliente ligero: no carga modelos, sol
 |---|---|---|
 | Código | GitHub | Rama `final`; Streamlit y Cloud Build despliegan desde el repositorio |
 | Interfaz | Streamlit Community Cloud | `app/streamlit_app.py`; `API_URL` y `API_KEY` en *secrets* |
-| API | Google Cloud Run | Imagen Docker (Python 3.13, torch CPU, EasyOCR con modelos precargados); 2 vCPU, 4 GiB, concurrencia 4, 0–3 instancias |
+| API | Google Cloud Run (`northamerica-south1`, Querétaro) | Imagen Docker (Python 3.13, torch CPU, EasyOCR con modelos precargados); 2 vCPU, 4 GiB, concurrencia 4, 0–3 instancias |
 | Desarrollo y respaldo | Cloudflare Tunnel | API local expuesta con `cloudflared` (URL `trycloudflare.com`) |
 
 **Decisión.** El proyecto base propone Streamlit Community Cloud para la interfaz y Cloudflare Tunnel para exponer la API desde una máquina local o Colab. Ese esquema se usó en desarrollo, pero tiene un riesgo para la calificación: la URL solo funciona mientras la máquina está encendida y conectada, y el túnel rápido cambia de dirección en cada arranque. Como el periodo de revisión coincide con un viaje del autor, la API se desplegó en **Cloud Run**, que reinicia el contenedor si falla y no depende de la infraestructura doméstica. Se comparó con Heroku (planes de 512 MB insuficientes para torch + EasyOCR), AWS (EC2/Elastic Beanstalk, opción equivalente) y Azure Container Apps; el costo de cualquiera para cinco días es de pocos dólares, por lo que se eligió por simplicidad operativa y crédito de prueba.
@@ -272,7 +272,7 @@ El texto es rápido (TF-IDF + SVM y reglas: milisegundos). La CNN tarda ~0.1 s p
 | Riesgo | Cómo se atiende | Evidencia |
 |---|---|---|
 | **Doble uso**: el sistema conoce técnicas de ataque | Solo detecta, explica y recomienda controles; no genera ataques ni ejecuta enlaces o QR | Diseño del agente; ninguna herramienta abre URLs |
-| **Privacidad** de lo que el usuario sube | Imágenes en memoria y archivo temporal borrado; EXIF eliminado; logs sin contenido, IP con hash; fotos personales fuera del repositorio | `api/app.py`; `.gitignore` |
+| **Privacidad** de lo que el usuario sube | Inferencia en una región de México; imágenes en memoria y archivo temporal borrado; EXIF eliminado; logs sin contenido, IP con hash; fotos personales fuera del repositorio | `api/app.py`; `.gitignore` |
 | **Errores y su costo** | Falsos negativos dejan pasar ataques; falsos positivos generan fricción. Umbrales justificados y medidos; la traza y la evidencia permiten verificar; el sistema **apoya** al analista, no decide por él | Secciones 4 y 10; aviso en la pestaña «Acerca de» |
 | **Sesgo lingüístico** | 79 % de los datos en inglés: peor desempeño en español y en paráfrasis; se añadieron 207 ejemplos en español y se mide en la prueba de frontera | Sección 10.2 |
 | **Transparencia** | Traza visible; métricas publicadas en la app; se declaran los datos y las imágenes generados con IA | Pestañas «Métricas» y «Acerca de» |
