@@ -13,9 +13,9 @@
 
 | ID | Decisión | Propuesta | Por qué |
 |---|---|---|---|
-| F1 | Dónde corre la inferencia | **API Flask en el PC con RTX 4060 (WSL2)**, expuesta con **Cloudflare Tunnel**; el Mac M3 queda como respaldo | torch + EasyOCR + modelo (~3 GB de dependencias) no caben en el plan gratuito de Streamlit Community Cloud (~1 GB de RAM) |
-| F2 | Dónde corre la interfaz | **Streamlit Community Cloud** (URL pública `*.streamlit.app`), cliente ligero que llama a la API | Es el recurso del proyecto base; no necesita GPU |
-| F3 | Túnel | **Named tunnel** con dominio propio si tienes uno en Cloudflare; si no, *quick tunnel* (`trycloudflare.com`) y la URL se actualiza en `st.secrets` antes de la demo | El *quick tunnel* cambia de URL en cada arranque |
+| F1 | Dónde corre la inferencia | ✅ **API Flask en Docker en GCP Cloud Run** (1 vCPU, 2 GiB; `min-instances=1` solo durante la ventana de calificación, ~5 días). El PC/Mac con Cloudflare Tunnel queda como entorno de desarrollo y respaldo | Brandon estará de vacaciones en la semana de entrega: no se puede depender de la luz/internet de casa. Costo estimado ~US$1–4 por 5 días (cubierto por el crédito de prueba de GCP) |
+| F2 | Dónde corre la interfaz | ✅ **Streamlit Community Cloud** (URL pública `*.streamlit.app`), cliente ligero que llama a la API | Es el recurso del proyecto base; no necesita GPU ni torch |
+| F3 | Túnel | ✅ **Cloudflare Tunnel solo para desarrollo local y respaldo** (*quick tunnel*); en producción Cloud Run da su propia URL HTTPS. Se documenta y se evidencia con capturas, y se justifica en el informe por qué no se usa en producción | Cumple el recurso del proyecto base sin depender de la máquina de casa |
 | F4 | Tipo de agente | **Híbrido**: capa reactiva (guardrails y reglas inmediatas) + capa deliberativa (planificador que elige herramientas y encadena pasos) | Encaja con lo que ya existe: reglas del Avance 1 = reactivo, cascada multimodal = plan de varios pasos |
 | F5 | ¿LLM dentro del agente? | **No en el núcleo.** Planificador determinista y explicable. LLM solo como mejora futura | Sin costo, reproducible, más fácil de justificar en ética y en pruebas |
 | F6 | Mejoras de modelos | **Feedback del profesor (obligatorio):** detección de ofuscación (leetspeak/Base64), más español, frontera prompt_injection / jailbreak / system_prompt_leakage. Además: QR sin fondo en el sintético y modo `--estricto` evaluado. ResNet50 solo si sobra tiempo | Lo pidió el profesor y ataca las limitaciones medidas en el Avance 2 |
@@ -23,7 +23,8 @@
 ## 1. Arquitectura objetivo
 
 ```
-Usuario ──► Streamlit (Community Cloud) ──HTTPS + API key──► Cloudflare Tunnel ──► Flask API (PC 4060 / Mac)
+Usuario ──► Streamlit (Community Cloud) ──HTTPS + API key──► Flask API en Docker (GCP Cloud Run)
+                │                                   (desarrollo/respaldo: Flask local ──► Cloudflare Tunnel)
                 │  modo degradado si la API no responde                         │
                 │                                                               ▼
                 │                                                     Agente híbrido
@@ -80,7 +81,8 @@ UX del dominio: lenguaje de analista de seguridad, severidad con color, botón d
 
 ### Fase C — Web + despliegue (vie 27 – dom 29)
 - [ ] `app/streamlit_app.py` con las 5 páginas; cliente HTTP con *timeouts*, reintentos y modo degradado.
-- [ ] Levantar la API en el PC (WSL2) con `gunicorn` + `cloudflared`; servicio que arranque solo.
+- [ ] `Dockerfile` (torch CPU, gunicorn) + despliegue en Cloud Run (`gcloud run deploy --source .`), API key en Secret Manager, *uptime check* + alerta por correo, presupuesto con alerta de US$10.
+- [ ] Respaldo/desarrollo: Flask local + `cloudflared` (*quick tunnel*), con capturas.
 - [ ] Desplegar en Streamlit Community Cloud con `API_URL` y `API_KEY` en *secrets*.
 - [ ] Capturas de despliegue (Cloudflare, Streamlit Cloud, URL pública funcionando).
 
@@ -152,8 +154,9 @@ UX del dominio: lenguaje de analista de seguridad, severidad con color, botón d
 
 | Riesgo | Mitigación |
 |---|---|
-| El PC/Mac se apaga o duerme durante la revisión → URL rota | Servicio con arranque automático, `caffeinate`/energía siempre encendido la semana de entrega; **modo degradado** en Streamlit; video como evidencia de respaldo |
-| URL del *quick tunnel* cambia | Named tunnel, o actualizar `API_URL` en *secrets* y verificar justo antes de entregar |
+| Cloud Run en frío (torch tarda en cargar) o caído durante la revisión | `min-instances=1` en la ventana de calificación, *uptime check* con alerta, **modo degradado** en Streamlit, video como respaldo |
+| Costo no controlado | Presupuesto con alerta; al terminar la calificación, `min-instances=0` y borrar el servicio y la imagen |
+| El evaluador espera Cloudflare Tunnel | Se usa y documenta en desarrollo; el informe justifica Cloud Run para producción (disponibilidad durante vacaciones) |
 | Dependencias pesadas en Streamlit Cloud | La UI no importa torch/EasyOCR; solo `requests`, `streamlit`, `pandas` |
 | Falta de tiempo | Recortes en este orden: ResNet50 → prueba de carga grande → páginas extra de la UI |
 
