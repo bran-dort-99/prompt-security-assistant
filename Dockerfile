@@ -21,7 +21,6 @@ RUN python -m nltk.downloader -d "$NLTK_DATA" stopwords \
 COPY src/ src/
 COPY api/ api/
 COPY data/knowledge_base.json data/knowledge_base.json
-COPY data/imagenes_reales/qr_hoja/qr_inyeccion_01.png data/imagenes_reales/qr_hoja/qr_inyeccion_01.png
 COPY models/clasificador_intenciones.joblib models/cnn_efficientnet_b0.pt models/
 
 RUN useradd --create-home app && chown -R app /app /opt/easyocr

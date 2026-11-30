@@ -122,12 +122,11 @@ def create_app(agente=None, precargar: bool | None = None) -> Flask:
     if precargar if precargar is not None else os.getenv("PRECARGAR", "0") == "1":
         try:  # carga modelos al arrancar para que la primera petición no pague el arranque en frío
             ag = obtener_agente()
-            from src.multimodal import ocr_easyocr  # noqa: F401
-            ag.analizador.cnn(str(Path(__file__).resolve().parent.parent / "data" / "imagenes_reales" / "qr_hoja" / "qr_inyeccion_01.png"))
+            from PIL import Image
+            tmp = Path(tempfile.gettempdir()) / "calentar.png"
+            Image.new("RGB", (64, 64), "white").save(tmp)
+            ag.analizador.cnn(str(tmp))
             if os.getenv("PRECARGAR_OCR", "1") == "1":
-                from PIL import Image
-                tmp = Path(tempfile.gettempdir()) / "calentar.png"
-                Image.new("RGB", (64, 64), "white").save(tmp)
                 ag.analizador.ocr(str(tmp))
             _log(evento="modelos_precargados")
         except Exception as e:  # noqa: BLE001

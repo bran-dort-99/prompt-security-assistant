@@ -5,7 +5,6 @@ data/coco/
 data/imagenes/
 data/intenciones/
 data/imagenes_reales/
-!data/imagenes_reales/qr_hoja/qr_inyeccion_01.png
 evidencias/
 notebooks/
 docs/
