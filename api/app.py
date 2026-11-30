@@ -17,6 +17,7 @@ contenido del usuario, imágenes re-codificadas (se elimina EXIF), procesadas en
 from __future__ import annotations
 
 import hashlib
+import hmac
 import io
 import json
 import logging
@@ -107,7 +108,7 @@ def create_app(agente=None, precargar: bool | None = None) -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = MAX_BYTES + 64 * 1024
     app.config["JSON_AS_ASCII"] = False
     metricas, limitador = Metricas(), Limitador(LIMITE_POR_MIN)
-    api_key = os.getenv("API_KEY")
+    api_key = (os.getenv("API_KEY") or "").strip() or None  # el secreto puede traer salto de línea final
     estado = {"agente": agente, "error_carga": None}
     lock_carga = threading.Lock()
 
@@ -139,7 +140,7 @@ def create_app(agente=None, precargar: bool | None = None) -> Flask:
         g.rid, g.t0 = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12], time.perf_counter()
         if request.path == "/health":
             return None
-        if api_key and request.headers.get("X-API-Key") != api_key:
+        if api_key and not hmac.compare_digest((request.headers.get("X-API-Key") or "").strip(), api_key):
             return _error(401, "no_autorizado", "Falta o es inválida la API key (cabecera X-API-Key).")
         ip = (request.headers.get("X-Forwarded-For", request.remote_addr or "?").split(",")[0]).strip()
         if not limitador.permitir(ip):

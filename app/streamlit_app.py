@@ -33,7 +33,7 @@ def _conf(clave: str, defecto: str = "") -> str:
 
 
 API_URL = _conf("API_URL", "http://localhost:8080").rstrip("/")
-API_KEY = _conf("API_KEY")
+API_KEY = _conf("API_KEY").strip()
 TIMEOUT = (5, 90)  # conexión, lectura (el OCR puede tardar)
 EVID = RAIZ / "evidencias"
 REPO = "https://github.com/bran-dort-99/prompt-security-assistant"
