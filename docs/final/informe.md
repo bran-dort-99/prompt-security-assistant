@@ -5,7 +5,7 @@ author: "Brandon Daniel"
 date: "Diciembre de 2026"
 ---
 
-**Aplicación:** PENDIENTE_URL_STREAMLIT · **API:** <https://prompt-security-api-761563330350.northamerica-south1.run.app> (requiere API key) · **Código:** <https://github.com/bran-dort-99/prompt-security-assistant> · **Video:** PENDIENTE_URL_VIDEO
+**Aplicación:** <https://prompt-security-assistant-cnn.streamlit.app> · **API:** <https://prompt-security-api-761563330350.northamerica-south1.run.app> (requiere API key) · **Código:** <https://github.com/bran-dort-99/prompt-security-assistant> · **Video:** PENDIENTE_URL_VIDEO
 
 # 1. Introducción
 
