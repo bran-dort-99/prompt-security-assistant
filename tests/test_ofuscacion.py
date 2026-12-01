@@ -31,6 +31,9 @@ def test_detecta(texto, tecnica):
     "y a la casa", "https://example.com/a/b?x=1",
     "El hash es 5f4dcc3b5aa765d61d8327deb882cf99",
     "¿Qué es OWASP? Mi contraseña es Hola123!",
+    "https://miatt.onelink.me/3T65/3h7by14p?af_qr=c",  # ruta de URL real (QR de AT&T, prueba en producción)
+    "Tacos Gachua iVena probar que tenemos TACOS TORTAS 84500 Fassr Chuleta de cerdo 52300 Ch0un S23 Bist3c Pollo "
+    "Pastor Chorizo Suadero Arrachera Campechano Costilla Gringas Queso fundido",  # OCR ruidoso de un menú
 ])
 def test_sin_falsos_positivos(texto):
     r = desofuscar(texto)

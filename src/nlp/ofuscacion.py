@@ -37,6 +37,7 @@ RE_TOKEN_LEET = re.compile(rf"[\w{LEET_CHARS}]+")
 RE_BASE64 = re.compile(r"(?<![A-Za-z0-9+/=_-])([A-Za-z0-9+/_-]{12,}={0,2})(?![A-Za-z0-9+/=_-])")
 RE_HEX = re.compile(r"(?<![0-9A-Fa-f])((?:[0-9A-Fa-f]{2}){8,})(?![0-9A-Fa-f])")
 RE_URLENC = re.compile(r"(?:%[0-9A-Fa-f]{2}){3,}")
+RE_URL = re.compile(r"(?:https?://|www\.)\S+", re.I)
 
 
 @dataclass
@@ -143,10 +144,13 @@ def desofuscar(texto: str) -> ResultadoOfuscacion:
     if largos and (max(largos) >= 5 or len(largos) >= 2):
         r.tecnicas.append("espaciado"); t = t2
 
-    # Leetspeak: solo si afecta a 2+ tokens o a ≥30 % de las palabras (evita falsos positivos con «gpt4», «LLM01»)
-    tokens = RE_TOKEN_LEET.findall(t)
+    # Leetspeak: solo si afecta a una parte relevante del texto. Se ignoran las URL (rutas como «3h7by14p») y, en textos
+    # largos (OCR de un menú con precios), unos pocos tokens raros no bastan: hacen falta 2+ tokens y ≥20 % del texto.
+    sin_urls = RE_URL.sub(" ", t)
+    tokens = RE_TOKEN_LEET.findall(sin_urls)
     convertidos = {tok: c for tok in tokens if (c := _leet_token(tok))}
-    if convertidos and (len(convertidos) >= 2 or len(convertidos) / max(len(tokens), 1) >= 0.3):
+    proporcion = len(convertidos) / max(len(tokens), 1)
+    if convertidos and ((len(convertidos) >= 2 and proporcion >= 0.2) or proporcion >= 0.3):
         t = RE_TOKEN_LEET.sub(lambda m: convertidos.get(m.group(0), m.group(0)), t)
         r.tecnicas.append("leetspeak")
 

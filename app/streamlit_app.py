@@ -118,6 +118,21 @@ def responder_degradado(texto: str, contexto: str | None) -> dict:
             "evidencia": {}, "avisos": ["Modo degradado: la API no está disponible; respuesta solo con reglas, sin ML ni visión."]}
 
 
+def imagen_valida(datos: bytes) -> bool:
+    """Valida en el cliente que el archivo sea una imagen decodificable (la API vuelve a validar)."""
+    import io
+    from PIL import Image, UnidentifiedImageError
+    try:
+        Image.open(io.BytesIO(datos)).verify()
+        return True
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError):
+        return False
+
+
+ERROR_IMAGEN = ("No pude abrir el archivo como imagen. Sube una imagen JPEG, PNG o WEBP válida "
+                "(un PDF, un HEIC o un archivo renombrado no sirven).")
+
+
 # ---------------------------------------------------------------------- componentes de UI
 def mostrar_resultado(d: dict) -> None:
     cat = d.get("categoria")
@@ -198,13 +213,16 @@ with tab_chat:
         with st.chat_message(m["rol"]):
             if m["rol"] == "user":
                 st.markdown(m["texto"])
-                if m.get("imagen"):
+                if m.get("imagen") and imagen_valida(m["imagen"]):
                     st.image(m["imagen"], width=220)
             else:
                 mostrar_resultado(m["datos"])
     entrada = st.chat_input("Escribe tu mensaje…") or elegido
     if entrada or (adjunto is not None and st.button("Analizar imagen adjunta")):
         texto = entrada or ""
+        if adjunto is not None and not imagen_valida(adjunto.getvalue()):
+            st.error(ERROR_IMAGEN)
+            st.stop()
         st.session_state["historial"].append({"rol": "user", "texto": texto or "(imagen)", "imagen": adjunto.getvalue() if adjunto else None})
         with st.spinner("El agente está analizando…"):
             datos = consultar_agente(texto, adjunto, estricto)
@@ -217,7 +235,9 @@ with tab_chat:
 with tab_img:
     st.write("La CNN identifica **qué contiene** la imagen (foto, texto incrustado o código QR); la **intención** la decide el clasificador de texto sobre lo extraído por OCR o QR.")
     f = st.file_uploader("Sube una imagen", type=["jpg", "jpeg", "png", "webp"], key="img_tab")
-    if f is not None:
+    if f is not None and not imagen_valida(f.getvalue()):
+        st.error(ERROR_IMAGEN)
+    elif f is not None:
         c1, c2 = st.columns([1, 2])
         c1.image(f.getvalue(), width="stretch")
         with c2, st.spinner("Clasificando, leyendo QR y texto…"):
