@@ -196,7 +196,8 @@ La interfaz (`app/streamlit_app.py`) es un cliente ligero: no carga modelos, sol
 | Entorno | Aprobadas | Latencia media | Evidencia |
 |---|---:|---:|---|
 | API local (gunicorn, 2 vCPU) | **24/24** | 307 ms | `evidencias/final/pruebas_funcionales_local.*` |
-| Cloud Run, `northamerica-south1` (producción) | **24/24** | 1,174 ms (491 ms sin la primera petición) | `evidencias/final/pruebas_funcionales.*` |
+| Cloud Run, revisión 2 (en frío) | **24/24** | 1,174 ms (491 ms sin la primera petición) | primera ejecución en producción |
+| Cloud Run, revisión 3 (con las correcciones de la validación) | **24/24** | 483 ms | `evidencias/final/pruebas_funcionales.*` |
 
 La primera petición a la revisión nueva tardó 16.9 s: es el **arranque en frío** (cargar torch, la CNN y EasyOCR), que justifica `min-instances=1` durante la calificación. Después, el texto responde en 15–76 ms y las imágenes en 0.2–4.9 s según pasen o no por el OCR.
 
