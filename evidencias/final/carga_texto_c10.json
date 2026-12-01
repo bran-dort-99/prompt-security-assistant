@@ -1,5 +1,8 @@
 {
-  "url": "https://prompt-security-api-el4yw6vnpa-pv.a.run.app",
+  "url": "https://prompt-security-api-761563330350.northamerica-south1.run.app",
+  "fecha": "2026-12-01 00:12",
+  "revision": "prompt-security-api-00004-tg2",
+  "fuente": "salida de scripts/prueba_carga.py en la Mac de Brandon (transcrita)",
   "tipo": "texto",
   "n": 200,
   "concurrencia": 10,
