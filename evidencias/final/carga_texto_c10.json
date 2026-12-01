@@ -1,0 +1,17 @@
+{
+  "url": "https://prompt-security-api-el4yw6vnpa-pv.a.run.app",
+  "tipo": "texto",
+  "n": 200,
+  "concurrencia": 10,
+  "duracion_s": 26.8,
+  "throughput_rps": 7.46,
+  "exitos": 200,
+  "errores": {},
+  "latencia_ms": {
+    "media": 1329.5,
+    "p50": 83.7,
+    "p95": 16622.5,
+    "p99": 26739.5,
+    "max": 26752.2
+  }
+}
