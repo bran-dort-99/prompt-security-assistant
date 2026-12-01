@@ -191,7 +191,9 @@ with tab_chat:
     for i, e in enumerate(EJEMPLOS):
         if ej[i].button(e[:38] + "…", key=f"ej{i}", help=e, width="stretch"):
             elegido = e
-    adjunto = st.file_uploader("Imagen opcional (JPEG/PNG/WEBP, máx. 5 MB)", type=["jpg", "jpeg", "png", "webp"], key="adjunto_chat")
+    st.session_state.setdefault("n_adjunto", 0)  # cambiar la key vacía el uploader tras enviar
+    adjunto = st.file_uploader("Imagen opcional (JPEG/PNG/WEBP, máx. 5 MB): adjúntala y escribe un mensaje, o pulsa «Analizar imagen adjunta»",
+                               type=["jpg", "jpeg", "png", "webp"], key=f"adjunto_chat_{st.session_state['n_adjunto']}")
     for m in st.session_state["historial"]:
         with st.chat_message(m["rol"]):
             if m["rol"] == "user":
@@ -207,6 +209,8 @@ with tab_chat:
         with st.spinner("El agente está analizando…"):
             datos = consultar_agente(texto, adjunto, estricto)
         st.session_state["historial"].append({"rol": "assistant", "datos": datos})
+        if adjunto is not None:
+            st.session_state["n_adjunto"] += 1  # la imagen no se reenvía con el siguiente mensaje
         st.rerun()
 
 # ---------------------------------------------------------------------- imagen
