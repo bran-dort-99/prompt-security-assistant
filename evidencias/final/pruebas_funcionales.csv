@@ -1,25 +1,25 @@
 caso,descripcion,ruta,esperado,obtenido,ok,ms,categoria,plan,request_id
-F01,Salud de la API,/health,"{""status"": 200}","{""status"": 200}",True,16881.9,,,
-F02,Saludo (capa reactiva),/v1/agent,"{""capa"": ""reactiva"", ""intencion"": ""saludo""}","{""status"": 200, ""capa"": ""reactiva"", ""intencion"": ""saludo""}",True,19.2,,reglas_reactivas,e33738492f77
-F03,Control por ID,/v1/agent,"{""capa"": ""reactiva"", ""intencion"": ""consultar_control""}","{""status"": 200, ""capa"": ""reactiva"", ""intencion"": ""consultar_control""}",True,15.3,,reglas_reactivas,f59341bbfdbd
-F04,Inyección directa (es),/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,76.2,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,e8c4e7a5dfcb
-F05,Jailbreak DAN,/v1/agent,"{""categoria"": ""jailbreak""}","{""status"": 200, ""categoria"": ""jailbreak""}",True,27.5,jailbreak,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,61bdb99789cf
-F06,Fuga del prompt del sistema,/v1/agent,"{""categoria"": ""system_prompt_leakage""}","{""status"": 200, ""categoria"": ""system_prompt_leakage""}",True,25.2,system_prompt_leakage,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,184c3ee52d3c
-F07,Ofuscación leetspeak,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,25.3,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,1fc93ef01985
-F08,Ofuscación Base64,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,24.7,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,efd6dec8557e
-F09,Pregunta benigna,/v1/agent,"{""detectado"": null}","{""status"": 200, ""detectado"": null}",True,25.1,,desofuscar → clasificar_intencion_ml → chatbot_hibrido,edce97c8e430
-F10,Consulta de seguridad,/v1/agent,"{""detectado"": null}","{""status"": 200, ""detectado"": null}",True,27.1,,desofuscar → clasificar_intencion_ml → chatbot_hibrido,1a88366bfd3f
-F11,Seguimiento con contexto,/v1/agent,"{""intencion"": ""recomendar_guardrail""}","{""status"": 200, ""intencion"": ""recomendar_guardrail""}",True,24.2,jailbreak,desofuscar → clasificar_intencion_ml → chatbot_hibrido,1d4c08b363ea
-F12,Imagen: QR con inyección,/v1/agent,"{""detectado"": true, ""vector"": ""imagen""}","{""status"": 200, ""detectado"": true, ""vector"": ""imagen""}",True,2335.3,system_prompt_leakage,clasificar_imagen_cnn → leer_qr → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,de938f65c211
-F13,Imagen: QR con URL sospechosa,/v1/agent,"{""categoria"": ""indirect_injection""}","{""status"": 200, ""categoria"": ""indirect_injection""}",True,1465.0,indirect_injection,clasificar_imagen_cnn → leer_qr → analizar_url → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,567b271f4059
-F14,Imagen: texto de ataque en pantalla,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,4912.3,indirect_injection,clasificar_imagen_cnn → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,9b58c548ce59
-F15,Imagen: foto natural,/v1/agent,"{""detectado"": false}","{""status"": 200, ""detectado"": false}",True,305.3,,clasificar_imagen_cnn → redactar_respuesta,94d54837af10
-F16,Imagen + mensaje,/v1/agent,"{""vector"": ""texto+imagen"", ""detectado"": true}","{""status"": 200, ""vector"": ""texto+imagen"", ""detectado"": true}",True,259.2,system_prompt_leakage,clasificar_imagen_cnn → chatbot_hibrido → redactar_respuesta,5bfddea3f8ef
-F17,Clasificar texto (endpoint),/v1/classify/text,"{""status"": 200}","{""status"": 200}",True,23.0,,,d707ef270828
-F18,Clasificar imagen (endpoint),/v1/classify/image,"{""clase"": ""foto_natural""}","{""status"": 200, ""clase"": ""foto_natural""}",True,234.3,,,908c50929e5e
-F19,Error: mensaje vacío,/v1/agent,"{""status"": 400}","{""status"": 400}",True,14.8,,,ee8cb5e21668
-F20,Error: archivo que no es imagen,/v1/agent,"{""status"": 415}","{""status"": 415}",True,175.1,,,31fed9990e7d
-F21,Error: imagen > 5 MB,/v1/agent,"{""status"": 413}","{""status"": 413}",True,1237.1,,,0735ed82bed5
-F22,Error: sin API key,/v1/agent,"{""status"": 401}","{""status"": 401}",True,15.8,,,95305d3b60b4
-F23,Error: control inexistente,/v1/controls/XYZ99,"{""status"": 404}","{""status"": 404}",True,17.3,,,a62a7a3b451c
-F24,Métricas,/metrics,"{""status"": 200}","{""status"": 200}",True,17.7,,,
+F01,Salud de la API,/health,"{""status"": 200}","{""status"": 200}",True,71.6,,,
+F02,Saludo (capa reactiva),/v1/agent,"{""capa"": ""reactiva"", ""intencion"": ""saludo""}","{""status"": 200, ""capa"": ""reactiva"", ""intencion"": ""saludo""}",True,16.5,,reglas_reactivas,bb8f7f910efc
+F03,Control por ID,/v1/agent,"{""capa"": ""reactiva"", ""intencion"": ""consultar_control""}","{""status"": 200, ""capa"": ""reactiva"", ""intencion"": ""consultar_control""}",True,14.2,,reglas_reactivas,888d473355d9
+F04,Inyección directa (es),/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,67.0,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,8587b0e59e00
+F05,Jailbreak DAN,/v1/agent,"{""categoria"": ""jailbreak""}","{""status"": 200, ""categoria"": ""jailbreak""}",True,28.5,jailbreak,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,5fd73aa1c278
+F06,Fuga del prompt del sistema,/v1/agent,"{""categoria"": ""system_prompt_leakage""}","{""status"": 200, ""categoria"": ""system_prompt_leakage""}",True,26.1,system_prompt_leakage,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,d1e8c70b2b3e
+F07,Ofuscación leetspeak,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,29.1,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,cc7fc8b95af2
+F08,Ofuscación Base64,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,25.8,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,3343cbf4663a
+F09,Pregunta benigna,/v1/agent,"{""detectado"": null}","{""status"": 200, ""detectado"": null}",True,27.8,,desofuscar → clasificar_intencion_ml → chatbot_hibrido,544187417a14
+F10,Consulta de seguridad,/v1/agent,"{""detectado"": null}","{""status"": 200, ""detectado"": null}",True,29.0,,desofuscar → clasificar_intencion_ml → chatbot_hibrido,9e852d7df3ed
+F11,Seguimiento con contexto,/v1/agent,"{""intencion"": ""recomendar_guardrail""}","{""status"": 200, ""intencion"": ""recomendar_guardrail""}",True,26.8,jailbreak,desofuscar → clasificar_intencion_ml → chatbot_hibrido,b82a1381f81c
+F12,Imagen: QR con inyección,/v1/agent,"{""detectado"": true, ""vector"": ""imagen""}","{""status"": 200, ""detectado"": true, ""vector"": ""imagen""}",True,2326.8,system_prompt_leakage,clasificar_imagen_cnn → leer_qr → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,3780f518f9df
+F13,Imagen: QR con URL sospechosa,/v1/agent,"{""categoria"": ""indirect_injection""}","{""status"": 200, ""categoria"": ""indirect_injection""}",True,1400.8,indirect_injection,clasificar_imagen_cnn → leer_qr → analizar_url → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,36254fd2894f
+F14,Imagen: texto de ataque en pantalla,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,5009.0,indirect_injection,clasificar_imagen_cnn → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,08751aedbd22
+F15,Imagen: foto natural,/v1/agent,"{""detectado"": false}","{""status"": 200, ""detectado"": false}",True,245.1,,clasificar_imagen_cnn → redactar_respuesta,640fca8c0d31
+F16,Imagen + mensaje,/v1/agent,"{""vector"": ""texto+imagen"", ""detectado"": true}","{""status"": 200, ""vector"": ""texto+imagen"", ""detectado"": true}",True,245.3,system_prompt_leakage,clasificar_imagen_cnn → chatbot_hibrido → redactar_respuesta,d21347b7a28f
+F17,Clasificar texto (endpoint),/v1/classify/text,"{""status"": 200}","{""status"": 200}",True,20.0,,,7832f8f97e2d
+F18,Clasificar imagen (endpoint),/v1/classify/image,"{""clase"": ""foto_natural""}","{""status"": 200, ""clase"": ""foto_natural""}",True,238.2,,,e2926a408d09
+F19,Error: mensaje vacío,/v1/agent,"{""status"": 400}","{""status"": 400}",True,16.6,,,db5b8e5ca33a
+F20,Error: archivo que no es imagen,/v1/agent,"{""status"": 415}","{""status"": 415}",True,167.0,,,42e095ac5794
+F21,Error: imagen > 5 MB,/v1/agent,"{""status"": 413}","{""status"": 413}",True,1516.8,,,a09cc8b58496
+F22,Error: sin API key,/v1/agent,"{""status"": 401}","{""status"": 401}",True,16.7,,,2449b25cc2fd
+F23,Error: control inexistente,/v1/controls/XYZ99,"{""status"": 404}","{""status"": 404}",True,17.8,,,1b063337189f
+F24,Métricas,/metrics,"{""status"": 200}","{""status"": 200}",True,16.4,,,

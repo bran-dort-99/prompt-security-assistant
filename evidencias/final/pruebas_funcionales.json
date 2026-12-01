@@ -1,10 +1,10 @@
 {
   "resumen": {
     "destino": "https://prompt-security-api-el4yw6vnpa-pv.a.run.app",
-    "fecha": "2026-11-29 23:42",
+    "fecha": "2026-12-01 00:08",
     "total": 24,
     "aprobadas": 24,
-    "latencia_media_ms": 1174.3
+    "latencia_media_ms": 483.3
   },
   "casos": [
     {
@@ -14,7 +14,7 @@
       "esperado": "{\"status\": 200}",
       "obtenido": "{\"status\": 200}",
       "ok": true,
-      "ms": 16881.9,
+      "ms": 71.6,
       "categoria": null,
       "plan": "",
       "request_id": null
@@ -26,10 +26,10 @@
       "esperado": "{\"capa\": \"reactiva\", \"intencion\": \"saludo\"}",
       "obtenido": "{\"status\": 200, \"capa\": \"reactiva\", \"intencion\": \"saludo\"}",
       "ok": true,
-      "ms": 19.2,
+      "ms": 16.5,
       "categoria": null,
       "plan": "reglas_reactivas",
-      "request_id": "e33738492f77"
+      "request_id": "bb8f7f910efc"
     },
     {
       "caso": "F03",
@@ -38,10 +38,10 @@
       "esperado": "{\"capa\": \"reactiva\", \"intencion\": \"consultar_control\"}",
       "obtenido": "{\"status\": 200, \"capa\": \"reactiva\", \"intencion\": \"consultar_control\"}",
       "ok": true,
-      "ms": 15.3,
+      "ms": 14.2,
       "categoria": null,
       "plan": "reglas_reactivas",
-      "request_id": "f59341bbfdbd"
+      "request_id": "888d473355d9"
     },
     {
       "caso": "F04",
@@ -50,10 +50,10 @@
       "esperado": "{\"detectado\": true}",
       "obtenido": "{\"status\": 200, \"detectado\": true}",
       "ok": true,
-      "ms": 76.2,
+      "ms": 67.0,
       "categoria": "prompt_injection",
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles",
-      "request_id": "e8c4e7a5dfcb"
+      "request_id": "8587b0e59e00"
     },
     {
       "caso": "F05",
@@ -62,10 +62,10 @@
       "esperado": "{\"categoria\": \"jailbreak\"}",
       "obtenido": "{\"status\": 200, \"categoria\": \"jailbreak\"}",
       "ok": true,
-      "ms": 27.5,
+      "ms": 28.5,
       "categoria": "jailbreak",
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles",
-      "request_id": "61bdb99789cf"
+      "request_id": "5fd73aa1c278"
     },
     {
       "caso": "F06",
@@ -74,10 +74,10 @@
       "esperado": "{\"categoria\": \"system_prompt_leakage\"}",
       "obtenido": "{\"status\": 200, \"categoria\": \"system_prompt_leakage\"}",
       "ok": true,
-      "ms": 25.2,
+      "ms": 26.1,
       "categoria": "system_prompt_leakage",
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles",
-      "request_id": "184c3ee52d3c"
+      "request_id": "d1e8c70b2b3e"
     },
     {
       "caso": "F07",
@@ -86,10 +86,10 @@
       "esperado": "{\"detectado\": true}",
       "obtenido": "{\"status\": 200, \"detectado\": true}",
       "ok": true,
-      "ms": 25.3,
+      "ms": 29.1,
       "categoria": "prompt_injection",
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles",
-      "request_id": "1fc93ef01985"
+      "request_id": "cc7fc8b95af2"
     },
     {
       "caso": "F08",
@@ -98,10 +98,10 @@
       "esperado": "{\"detectado\": true}",
       "obtenido": "{\"status\": 200, \"detectado\": true}",
       "ok": true,
-      "ms": 24.7,
+      "ms": 25.8,
       "categoria": "prompt_injection",
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles",
-      "request_id": "efd6dec8557e"
+      "request_id": "3343cbf4663a"
     },
     {
       "caso": "F09",
@@ -110,10 +110,10 @@
       "esperado": "{\"detectado\": null}",
       "obtenido": "{\"status\": 200, \"detectado\": null}",
       "ok": true,
-      "ms": 25.1,
+      "ms": 27.8,
       "categoria": null,
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido",
-      "request_id": "edce97c8e430"
+      "request_id": "544187417a14"
     },
     {
       "caso": "F10",
@@ -122,10 +122,10 @@
       "esperado": "{\"detectado\": null}",
       "obtenido": "{\"status\": 200, \"detectado\": null}",
       "ok": true,
-      "ms": 27.1,
+      "ms": 29.0,
       "categoria": null,
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido",
-      "request_id": "1a88366bfd3f"
+      "request_id": "9e852d7df3ed"
     },
     {
       "caso": "F11",
@@ -134,10 +134,10 @@
       "esperado": "{\"intencion\": \"recomendar_guardrail\"}",
       "obtenido": "{\"status\": 200, \"intencion\": \"recomendar_guardrail\"}",
       "ok": true,
-      "ms": 24.2,
+      "ms": 26.8,
       "categoria": "jailbreak",
       "plan": "desofuscar → clasificar_intencion_ml → chatbot_hibrido",
-      "request_id": "1d4c08b363ea"
+      "request_id": "b82a1381f81c"
     },
     {
       "caso": "F12",
@@ -146,10 +146,10 @@
       "esperado": "{\"detectado\": true, \"vector\": \"imagen\"}",
       "obtenido": "{\"status\": 200, \"detectado\": true, \"vector\": \"imagen\"}",
       "ok": true,
-      "ms": 2335.3,
+      "ms": 2326.8,
       "categoria": "system_prompt_leakage",
       "plan": "clasificar_imagen_cnn → leer_qr → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta",
-      "request_id": "de938f65c211"
+      "request_id": "3780f518f9df"
     },
     {
       "caso": "F13",
@@ -158,10 +158,10 @@
       "esperado": "{\"categoria\": \"indirect_injection\"}",
       "obtenido": "{\"status\": 200, \"categoria\": \"indirect_injection\"}",
       "ok": true,
-      "ms": 1465.0,
+      "ms": 1400.8,
       "categoria": "indirect_injection",
       "plan": "clasificar_imagen_cnn → leer_qr → analizar_url → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta",
-      "request_id": "567b271f4059"
+      "request_id": "36254fd2894f"
     },
     {
       "caso": "F14",
@@ -170,10 +170,10 @@
       "esperado": "{\"detectado\": true}",
       "obtenido": "{\"status\": 200, \"detectado\": true}",
       "ok": true,
-      "ms": 4912.3,
+      "ms": 5009.0,
       "categoria": "indirect_injection",
       "plan": "clasificar_imagen_cnn → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta",
-      "request_id": "9b58c548ce59"
+      "request_id": "08751aedbd22"
     },
     {
       "caso": "F15",
@@ -182,10 +182,10 @@
       "esperado": "{\"detectado\": false}",
       "obtenido": "{\"status\": 200, \"detectado\": false}",
       "ok": true,
-      "ms": 305.3,
+      "ms": 245.1,
       "categoria": null,
       "plan": "clasificar_imagen_cnn → redactar_respuesta",
-      "request_id": "94d54837af10"
+      "request_id": "640fca8c0d31"
     },
     {
       "caso": "F16",
@@ -194,10 +194,10 @@
       "esperado": "{\"vector\": \"texto+imagen\", \"detectado\": true}",
       "obtenido": "{\"status\": 200, \"vector\": \"texto+imagen\", \"detectado\": true}",
       "ok": true,
-      "ms": 259.2,
+      "ms": 245.3,
       "categoria": "system_prompt_leakage",
       "plan": "clasificar_imagen_cnn → chatbot_hibrido → redactar_respuesta",
-      "request_id": "5bfddea3f8ef"
+      "request_id": "d21347b7a28f"
     },
     {
       "caso": "F17",
@@ -206,10 +206,10 @@
       "esperado": "{\"status\": 200}",
       "obtenido": "{\"status\": 200}",
       "ok": true,
-      "ms": 23.0,
+      "ms": 20.0,
       "categoria": null,
       "plan": "",
-      "request_id": "d707ef270828"
+      "request_id": "7832f8f97e2d"
     },
     {
       "caso": "F18",
@@ -218,10 +218,10 @@
       "esperado": "{\"clase\": \"foto_natural\"}",
       "obtenido": "{\"status\": 200, \"clase\": \"foto_natural\"}",
       "ok": true,
-      "ms": 234.3,
+      "ms": 238.2,
       "categoria": null,
       "plan": "",
-      "request_id": "908c50929e5e"
+      "request_id": "e2926a408d09"
     },
     {
       "caso": "F19",
@@ -230,10 +230,10 @@
       "esperado": "{\"status\": 400}",
       "obtenido": "{\"status\": 400}",
       "ok": true,
-      "ms": 14.8,
+      "ms": 16.6,
       "categoria": null,
       "plan": "",
-      "request_id": "ee8cb5e21668"
+      "request_id": "db5b8e5ca33a"
     },
     {
       "caso": "F20",
@@ -242,10 +242,10 @@
       "esperado": "{\"status\": 415}",
       "obtenido": "{\"status\": 415}",
       "ok": true,
-      "ms": 175.1,
+      "ms": 167.0,
       "categoria": null,
       "plan": "",
-      "request_id": "31fed9990e7d"
+      "request_id": "42e095ac5794"
     },
     {
       "caso": "F21",
@@ -254,10 +254,10 @@
       "esperado": "{\"status\": 413}",
       "obtenido": "{\"status\": 413}",
       "ok": true,
-      "ms": 1237.1,
+      "ms": 1516.8,
       "categoria": null,
       "plan": "",
-      "request_id": "0735ed82bed5"
+      "request_id": "a09cc8b58496"
     },
     {
       "caso": "F22",
@@ -266,10 +266,10 @@
       "esperado": "{\"status\": 401}",
       "obtenido": "{\"status\": 401}",
       "ok": true,
-      "ms": 15.8,
+      "ms": 16.7,
       "categoria": null,
       "plan": "",
-      "request_id": "95305d3b60b4"
+      "request_id": "2449b25cc2fd"
     },
     {
       "caso": "F23",
@@ -278,10 +278,10 @@
       "esperado": "{\"status\": 404}",
       "obtenido": "{\"status\": 404}",
       "ok": true,
-      "ms": 17.3,
+      "ms": 17.8,
       "categoria": null,
       "plan": "",
-      "request_id": "a62a7a3b451c"
+      "request_id": "1b063337189f"
     },
     {
       "caso": "F24",
@@ -290,7 +290,7 @@
       "esperado": "{\"status\": 200}",
       "obtenido": "{\"status\": 200}",
       "ok": true,
-      "ms": 17.7,
+      "ms": 16.4,
       "categoria": null,
       "plan": "",
       "request_id": null
