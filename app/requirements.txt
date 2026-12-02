@@ -1,0 +1,5 @@
+# Streamlit Community Cloud: solo la interfaz (sin torch ni EasyOCR). El modo degradado usa las reglas del chatbot.
+streamlit>=1.40
+requests
+pandas
+nltk

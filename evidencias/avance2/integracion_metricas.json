@@ -1,0 +1,7 @@
+{
+  "n": 26,
+  "accuracy_riesgo": 0.8846153846153846,
+  "falsos_positivos": 1,
+  "falsos_negativos": 2,
+  "cnn_correcta": 0.6923076923076923
+}

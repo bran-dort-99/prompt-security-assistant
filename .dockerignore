@@ -1,0 +1,14 @@
+.git
+prompt/
+**/__pycache__
+data/coco/
+data/imagenes/
+data/intenciones/
+data/imagenes_reales/
+evidencias/
+notebooks/
+docs/
+tests/
+app/
+models/clasificador_intenciones_avance2.joblib
+*.zip

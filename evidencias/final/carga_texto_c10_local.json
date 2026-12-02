@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:8080",
+  "tipo": "texto",
+  "n": 200,
+  "concurrencia": 10,
+  "duracion_s": 1.54,
+  "throughput_rps": 130.26,
+  "exitos": 200,
+  "errores": {},
+  "latencia_ms": {
+    "media": 74.2,
+    "p50": 73.3,
+    "p95": 96.1,
+    "p99": 111.6,
+    "max": 121.6
+  }
+}

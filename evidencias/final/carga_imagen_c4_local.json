@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:8080",
+  "tipo": "imagen",
+  "n": 20,
+  "concurrencia": 4,
+  "duracion_s": 65.77,
+  "throughput_rps": 0.3,
+  "exitos": 20,
+  "errores": {},
+  "latencia_ms": {
+    "media": 12199.7,
+    "p50": 12952.3,
+    "p95": 14269.2,
+    "p99": 14269.2,
+    "max": 14269.2
+  }
+}

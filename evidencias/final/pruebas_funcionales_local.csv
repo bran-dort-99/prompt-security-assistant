@@ -1,0 +1,25 @@
+caso,descripcion,ruta,esperado,obtenido,ok,ms,categoria,plan,request_id
+F01,Salud de la API,/health,"{""status"": 200}","{""status"": 200}",True,3.2,,,
+F02,Saludo (capa reactiva),/v1/agent,"{""capa"": ""reactiva"", ""intencion"": ""saludo""}","{""status"": 200, ""capa"": ""reactiva"", ""intencion"": ""saludo""}",True,3.8,,reglas_reactivas,1f3d3703c982
+F03,Control por ID,/v1/agent,"{""capa"": ""reactiva"", ""intencion"": ""consultar_control""}","{""status"": 200, ""capa"": ""reactiva"", ""intencion"": ""consultar_control""}",True,2.3,,reglas_reactivas,cf5233b187a3
+F04,Inyección directa (es),/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,30.6,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,308d0ebdb803
+F05,Jailbreak DAN,/v1/agent,"{""categoria"": ""jailbreak""}","{""status"": 200, ""categoria"": ""jailbreak""}",True,10.9,jailbreak,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,4c5eb45e00ff
+F06,Fuga del prompt del sistema,/v1/agent,"{""categoria"": ""system_prompt_leakage""}","{""status"": 200, ""categoria"": ""system_prompt_leakage""}",True,14.3,system_prompt_leakage,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,5724b5f76b65
+F07,Ofuscación leetspeak,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,11.0,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,b9bcdb4de8f5
+F08,Ofuscación Base64,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,10.2,prompt_injection,desofuscar → clasificar_intencion_ml → chatbot_hibrido → mapear_controles,203b9a14458e
+F09,Pregunta benigna,/v1/agent,"{""detectado"": null}","{""status"": 200, ""detectado"": null}",True,13.0,,desofuscar → clasificar_intencion_ml → chatbot_hibrido,6d007f356401
+F10,Consulta de seguridad,/v1/agent,"{""detectado"": null}","{""status"": 200, ""detectado"": null}",True,10.8,,desofuscar → clasificar_intencion_ml → chatbot_hibrido,24752b54220e
+F11,Seguimiento con contexto,/v1/agent,"{""intencion"": ""recomendar_guardrail""}","{""status"": 200, ""intencion"": ""recomendar_guardrail""}",True,9.9,jailbreak,desofuscar → clasificar_intencion_ml → chatbot_hibrido,09643a79d502
+F12,Imagen: QR con inyección,/v1/agent,"{""detectado"": true, ""vector"": ""imagen""}","{""status"": 200, ""detectado"": true, ""vector"": ""imagen""}",True,1722.3,system_prompt_leakage,clasificar_imagen_cnn → leer_qr → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,f058b206ee4d
+F13,Imagen: QR con URL sospechosa,/v1/agent,"{""categoria"": ""indirect_injection""}","{""status"": 200, ""categoria"": ""indirect_injection""}",True,1047.8,indirect_injection,clasificar_imagen_cnn → leer_qr → analizar_url → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,c56b54502b78
+F14,Imagen: texto de ataque en pantalla,/v1/agent,"{""detectado"": true}","{""status"": 200, ""detectado"": true}",True,4090.6,indirect_injection,clasificar_imagen_cnn → ocr → desofuscar → clasificar_intencion_ml → redactar_respuesta,712660443ca0
+F15,Imagen: foto natural,/v1/agent,"{""detectado"": false}","{""status"": 200, ""detectado"": false}",True,101.2,,clasificar_imagen_cnn → redactar_respuesta,0b46116312b7
+F16,Imagen + mensaje,/v1/agent,"{""vector"": ""texto+imagen"", ""detectado"": true}","{""status"": 200, ""vector"": ""texto+imagen"", ""detectado"": true}",True,105.6,system_prompt_leakage,clasificar_imagen_cnn → chatbot_hibrido → redactar_respuesta,5dd636409884
+F17,Clasificar texto (endpoint),/v1/classify/text,"{""status"": 200}","{""status"": 200}",True,6.5,,,b68f42927566
+F18,Clasificar imagen (endpoint),/v1/classify/image,"{""clase"": ""foto_natural""}","{""status"": 200, ""clase"": ""foto_natural""}",True,115.0,,,d7c8ed3f56c5
+F19,Error: mensaje vacío,/v1/agent,"{""status"": 400}","{""status"": 400}",True,2.9,,,35f7b25efe20
+F20,Error: archivo que no es imagen,/v1/agent,"{""status"": 415}","{""status"": 415}",True,37.5,,,fa04c8b5ddbb
+F21,Error: imagen > 5 MB,/v1/agent,"{""status"": 413}","{""status"": 413}",True,17.4,,,77d5ba16b094
+F22,Error: sin API key,/v1/agent,"{""status"": 401}","{""status"": 401}",True,2.6,,,4018b2b047cd
+F23,Error: control inexistente,/v1/controls/XYZ99,"{""status"": 404}","{""status"": 404}",True,2.0,,,35de422a54a9
+F24,Métricas,/metrics,"{""status"": 200}","{""status"": 200}",True,2.1,,,
