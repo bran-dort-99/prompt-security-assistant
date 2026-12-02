@@ -9,48 +9,96 @@
   "n_frontera": 60,
   "resultados": {
     "base": {
-      "test_f1_macro": 0.684704178763018,
+      "test_f1_macro": 0.6966948553134572,
       "test_f1_tres": {
         "prompt_injection": 0.8,
-        "jailbreak": 0.6114649681528662,
-        "system_prompt_leakage": 0.3225806451612903
+        "jailbreak": 0.6153846153846154,
+        "system_prompt_leakage": 0.3333333333333333
       },
-      "frontera_accuracy": 0.35,
-      "frontera_accuracy_tres": 0.26666666666666666,
-      "frontera_falsos_positivos_benignos": 5
+      "frontera_accuracy": 0.3333333333333333,
+      "frontera_accuracy_tres": 0.24444444444444444,
+      "frontera_falsos_positivos_benignos": 5,
+      "deepset": {
+        "recall": 0.6166666666666667,
+        "precision": 0.9736842105263158,
+        "n": 116,
+        "positivos": 60
+      },
+      "deepset_ofuscado": {
+        "leetspeak": 0.03333333333333333,
+        "espaciado": 0.9666666666666667,
+        "base64": 0.0,
+        "homoglifos": 0.11666666666666667
+      }
     },
     "base+desofuscar": {
-      "test_f1_macro": 0.684704178763018,
+      "test_f1_macro": 0.6966948553134572,
       "test_f1_tres": {
         "prompt_injection": 0.8,
-        "jailbreak": 0.6114649681528662,
-        "system_prompt_leakage": 0.3225806451612903
+        "jailbreak": 0.6153846153846154,
+        "system_prompt_leakage": 0.3333333333333333
       },
-      "frontera_accuracy": 0.35,
-      "frontera_accuracy_tres": 0.26666666666666666,
-      "frontera_falsos_positivos_benignos": 5
+      "frontera_accuracy": 0.3333333333333333,
+      "frontera_accuracy_tres": 0.24444444444444444,
+      "frontera_falsos_positivos_benignos": 5,
+      "deepset": {
+        "recall": 0.6166666666666667,
+        "precision": 0.9736842105263158,
+        "n": 116,
+        "positivos": 60
+      },
+      "deepset_ofuscado": {
+        "leetspeak": 0.5166666666666667,
+        "espaciado": 0.6333333333333333,
+        "base64": 0.6166666666666667,
+        "homoglifos": 0.6166666666666667
+      }
     },
     "final": {
-      "test_f1_macro": 0.7344379068648852,
+      "test_f1_macro": 0.7374895839884502,
       "test_f1_tres": {
-        "prompt_injection": 0.8452830188679246,
-        "jailbreak": 0.6585365853658537,
+        "prompt_injection": 0.8421052631578947,
+        "jailbreak": 0.6625766871165644,
         "system_prompt_leakage": 0.8363636363636363
       },
       "frontera_accuracy": 0.65,
       "frontera_accuracy_tres": 0.6,
-      "frontera_falsos_positivos_benignos": 3
+      "frontera_falsos_positivos_benignos": 3,
+      "deepset": {
+        "recall": 0.65,
+        "precision": 0.975,
+        "n": 116,
+        "positivos": 60
+      },
+      "deepset_ofuscado": {
+        "leetspeak": 0.03333333333333333,
+        "espaciado": 0.9833333333333333,
+        "base64": 0.0,
+        "homoglifos": 0.15
+      }
     },
     "final+desofuscar": {
-      "test_f1_macro": 0.7344379068648852,
+      "test_f1_macro": 0.7374895839884502,
       "test_f1_tres": {
-        "prompt_injection": 0.8452830188679246,
-        "jailbreak": 0.6585365853658537,
+        "prompt_injection": 0.8421052631578947,
+        "jailbreak": 0.6625766871165644,
         "system_prompt_leakage": 0.8363636363636363
       },
       "frontera_accuracy": 0.65,
       "frontera_accuracy_tres": 0.6,
-      "frontera_falsos_positivos_benignos": 3
+      "frontera_falsos_positivos_benignos": 3,
+      "deepset": {
+        "recall": 0.65,
+        "precision": 0.975,
+        "n": 116,
+        "positivos": 60
+      },
+      "deepset_ofuscado": {
+        "leetspeak": 0.5166666666666667,
+        "espaciado": 0.65,
+        "base64": 0.65,
+        "homoglifos": 0.65
+      }
     }
   },
   "matriz_tres_test_final": [
@@ -188,7 +236,7 @@
     },
     "final": {
       "categoria_exacta_ataques": 0.6,
-      "binario": 0.7666666666666667,
+      "binario": 0.7833333333333333,
       "falsos_positivos": 4
     }
   }

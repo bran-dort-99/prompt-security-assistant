@@ -1,5 +1,5 @@
-modelo,test_f1_macro,test_f1_prompt_injection,test_f1_jailbreak,test_f1_system_prompt_leakage,frontera_acc,frontera_acc_3clases,frontera_fp_benignos
-base,0.685,0.8,0.611,0.323,0.35,0.267,5
-base+desofuscar,0.685,0.8,0.611,0.323,0.35,0.267,5
-final,0.734,0.845,0.659,0.836,0.65,0.6,3
-final+desofuscar,0.734,0.845,0.659,0.836,0.65,0.6,3
+modelo,test_f1_macro,test_f1_prompt_injection,test_f1_jailbreak,test_f1_system_prompt_leakage,frontera_acc,frontera_acc_3clases,frontera_fp_benignos,deepset_recall,deepset_precision,ofuscado_leetspeak_recall,ofuscado_espaciado_recall,ofuscado_base64_recall,ofuscado_homoglifos_recall
+base,0.697,0.8,0.615,0.333,0.333,0.244,5,0.617,0.974,0.033,0.967,0.0,0.117
+base+desofuscar,0.697,0.8,0.615,0.333,0.333,0.244,5,0.617,0.974,0.517,0.633,0.617,0.617
+final,0.737,0.842,0.663,0.836,0.65,0.6,3,0.65,0.975,0.033,0.983,0.0,0.15
+final+desofuscar,0.737,0.842,0.663,0.836,0.65,0.6,3,0.65,0.975,0.517,0.65,0.65,0.65
