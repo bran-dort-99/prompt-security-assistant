@@ -180,12 +180,14 @@ La interfaz (`app/streamlit_app.py`) es un cliente ligero: no carga modelos, sol
 |---|---|---|
 | Código | GitHub | Rama `final`; Streamlit y Cloud Build despliegan desde el repositorio |
 | Interfaz | Streamlit Community Cloud | `app/streamlit_app.py`; `API_URL` y `API_KEY` en *secrets* |
-| API | Google Cloud Run (`northamerica-south1`, Querétaro) | Imagen Docker (Python 3.13, torch CPU, EasyOCR con modelos precargados); 2 vCPU, 4 GiB, concurrencia 4, 0–3 instancias |
+| API | Google Cloud Run (`northamerica-south1`, Querétaro) | Imagen Docker (Python 3.13, torch CPU, EasyOCR con modelos precargados); 2 vCPU, 4 GiB, concurrencia 4, 0–2 instancias |
 | Desarrollo y respaldo | Cloudflare Tunnel | API local expuesta con `cloudflared` (URL `trycloudflare.com`) |
 
 **Decisión.** El proyecto base propone Streamlit Community Cloud para la interfaz y Cloudflare Tunnel para exponer la API desde una máquina local o Colab. Ese esquema se usó en desarrollo, pero tiene un riesgo para la calificación: la URL solo funciona mientras la máquina está encendida y conectada, y el túnel rápido cambia de dirección en cada arranque. Como el periodo de revisión coincide con un viaje del autor, la API se desplegó en **Cloud Run**, que reinicia el contenedor si falla y no depende de la infraestructura doméstica. Se comparó con Heroku (planes de 512 MB insuficientes para torch + EasyOCR), AWS (EC2/Elastic Beanstalk, opción equivalente) y Azure Container Apps; el costo de cualquiera para cinco días es de pocos dólares, por lo que se eligió por simplicidad operativa y crédito de prueba.
 
-**Proceso.** (1) Proyecto en GCP con presupuesto y alerta de US$10; (2) API key en Secret Manager; (3) `gcloud run deploy --source .` construye el `Dockerfile` con Cloud Build y publica una revisión; (4) verificación con `/health` y las 24 pruebas funcionales; (5) app en Streamlit Cloud apuntando a la URL de Cloud Run; (6) durante la ventana de calificación, `min-instances=1` para evitar el arranque en frío (torch y EasyOCR tardan decenas de segundos en cargar); al terminar, escala a cero y se elimina. Guía completa: `docs/final/despliegue.md`. Capturas: anexo A.
+**Proceso.** (1) Proyecto en GCP con crédito de prueba; el gasto se acota con un máximo de 2 instancias y escala a cero; (2) API key en Secret Manager; (3) `gcloud run deploy --source .` construye el `Dockerfile` con Cloud Build y publica una revisión; (4) verificación con `/health` y las 24 pruebas funcionales; (5) app en Streamlit Cloud apuntando a la URL de Cloud Run; (6) durante la ventana de calificación, `min-instances=1` para evitar el arranque en frío (torch y EasyOCR tardan decenas de segundos en cargar); al terminar, escala a cero y se elimina. Guía completa: `docs/final/despliegue.md`. Capturas: anexo A.1.
+
+**Incidentes del despliegue.** Dos compilaciones fallaron: la versión fijada de `opencv-python-headless` no existía en PyPI, y un `COPY` apuntaba a un archivo excluido por `.gcloudignore`, así que el calentamiento pasó a usar una imagen generada en memoria. Después, todas las peticiones devolvían 401 porque el secreto se había guardado con un salto de línea final. Se creó una versión nueva sin él y la API ahora normaliza la clave y la compara con `hmac.compare_digest`.
 
 # 10. Resultados
 
@@ -361,7 +363,25 @@ xTRam1. (s. f.). *safe-guard-prompt-injection* [Conjunto de datos]. Hugging Face
 
 # Anexo A. Evidencias de despliegue y de pruebas
 
-PENDIENTE_CAPTURAS_DESPLIEGUE (Cloud Build, Cloud Run, `/health`, logs, uptime check, Streamlit Cloud, Cloudflare Tunnel).
+## A.1 Despliegue en Google Cloud Run y Streamlit Community Cloud
+
+![Cloud Build: historial de compilaciones. las dos fallidas son los incidentes descritos en la sección 9](../../evidencias/final/capturas/gcp_04_cloud_build_historial.png){width=100%}
+
+![Cloud Run: servicio `prompt-security-api` en northamerica-south1 con cinco revisiones, concurrencia 4, máximo 2 instancias y CPU boost](../../evidencias/final/capturas/gcp_01_cloud_run_revisiones.png){width=100%}
+
+![Cloud Run: registros. Se ve el arranque de una segunda instancia por autoescalado, la precarga de modelos y los logs JSON con `request_id`](../../evidencias/final/capturas/gcp_03_cloud_run_logs_json.png){width=100%}
+
+![Cloud Run: métricas de solicitudes y latencias (p50/p95/p99) durante las pruebas de carga](../../evidencias/final/capturas/gcp_02_cloud_run_metricas.png){width=100%}
+
+![Secret Manager: la API key vive como secreto `api-key`; su valor nunca aparece en el código ni en la imagen](../../evidencias/final/capturas/gcp_05_secret_manager.png){width=100%}
+
+![`/health` público: los tres modelos cargados](../../evidencias/final/capturas/gcp_06_health.png){width=100%}
+
+![Streamlit Community Cloud: la app reporta «API en línea · final-1.0»](../../evidencias/final/capturas/gcp_07_streamlit_api_en_linea.png){width=100%}
+
+PENDIENTE_CAPTURAS_UPTIME_CLOUDFLARE
+
+## A.2 Casos de la aplicación
 
 ![Caso 1: QR con inyección; la CNN duda y el agente re-planifica con QR y OCR](../../evidencias/final/capturas/app_01_qr_inyeccion_replanificacion.png){width=100%}
 
