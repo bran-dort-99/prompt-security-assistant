@@ -246,6 +246,9 @@ Además: 101 pruebas unitarias y de integración con `pytest` (agente, API, chat
 | Frontera: categoría exacta, chatbot híbrido | 0.36 | **0.60** |
 | Frontera: ataque sí/no, chatbot híbrido | 0.72 | **0.77** |
 | Frontera: falsos positivos en 15 benignos | 5 | **4** |
+| deepset *test* (externo): recall / precisión | 0.62 / 0.97 | **0.65 / 0.98** |
+
+**Ataques ofuscados (deepset *test* transformado, recall del modelo final).** Sin desofuscar, el clasificador casi no detecta leetspeak (0.03), Base64 (0.00) ni homoglifos (0.15). Con el paso de desofuscación, los tres suben a 0.52, 0.65 y 0.65, es decir, al nivel del texto sin ofuscar (0.65). La excepción son las letras espaciadas: el modelo ya las detectaba bien por los n-gramas de caracteres (0.98), y al revertirlas baja a 0.65. Se documenta como un efecto a corregir: aplicar la reversión del espaciado solo cuando aumente la confianza del ataque. El recall externo limitado (0.65) también muestra que el modelo se entrena con plantillas y generaliza menos a ataques escritos por otras personas.
 
 ![Frontera entre las tres categorías en el test interno (modelo final)](../../evidencias/final/nlp_frontera_matriz.png){width=55%}
 
