@@ -1,6 +1,6 @@
 ---
 title: "Asistente de seguridad para prompts de IA — Proyecto final"
-subtitle: "Aplicación web inteligente con NLP, visión por computadora y un agente híbrido · MBIA2602, Universidad Tecmilenio"
+subtitle: "Aplicación web inteligente con NLP, visión por computadora y un agente híbrido · MBIA2602 Desarrollo de aplicaciones con inteligencia artificial, Universidad Tecmilenio"
 author: "Brandon Daniel"
 date: "Diciembre de 2026"
 ---
