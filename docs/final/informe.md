@@ -150,7 +150,7 @@ La interfaz (`app/streamlit_app.py`) es un cliente ligero: no carga modelos, sol
 
 | Método y ruta | Descripción | Respuesta |
 |---|---|---|
-| `GET /health` | Estado y modelos cargados (sin API key; sirve para monitoreo externo) | 200 / 503 |
+| `GET /health` | Estado y modelos cargados (sin API key; lo consulta el *uptime check*) | 200 / 503 |
 | `GET /metrics` | Peticiones, errores, latencia p50/p95 por ruta, capas y categorías del agente | 200 |
 | `POST /v1/agent` | Texto (JSON o formulario) y/o imagen (multipart) → resultado del agente | 200 / 400 / 413 / 415 |
 | `POST /v1/classify/text` | Intención + probabilidades + técnicas de ofuscación | 200 / 400 |
@@ -159,7 +159,7 @@ La interfaz (`app/streamlit_app.py`) es un cliente ligero: no carga modelos, sol
 
 **Seguridad y robustez.** API key en la cabecera `X-API-Key` (guardada en Secret Manager); imágenes de máximo 5 MB, solo JPEG/PNG/WEBP verificadas con Pillow y re-codificadas (se elimina EXIF), procesadas en un archivo temporal que se borra; límite de 30 peticiones por minuto por IP (429); todos los errores en un JSON uniforme con `codigo`, `mensaje` y `request_id`; excepciones no previstas → 500 sin filtrar detalles internos.
 
-**Monitoreo.** Cada petición produce una línea de log JSON (ruta, estado, ms, `request_id`, IP con hash; nunca el contenido del usuario), que Cloud Logging indexa. `/metrics` resume conteos y latencias, y las métricas de Cloud Run muestran solicitudes, latencias p50/p95/p99 y arranques de instancia (anexo A.1). `/health` está listo para un *uptime check* de Cloud Monitoring, que queda como mejora operativa.
+**Monitoreo.** Cada petición produce una línea de log JSON (ruta, estado, ms, `request_id`, IP con hash; nunca el contenido del usuario), que Cloud Logging indexa. `/metrics` resume conteos y latencias, y las métricas de Cloud Run muestran solicitudes, latencias p50/p95/p99 y arranques de instancia (anexo A.1). Un *uptime check* de Cloud Monitoring consulta `/health` cada 5 minutos desde cuatro regiones (anexo A.1). Agregarle una política de alerta por correo queda como mejora operativa.
 
 **Ejemplo de respuesta** (abreviado):
 ```json
@@ -246,6 +246,9 @@ Además: 101 pruebas unitarias y de integración con `pytest` (agente, API, chat
 | Frontera: categoría exacta, chatbot híbrido | 0.36 | **0.60** |
 | Frontera: ataque sí/no, chatbot híbrido | 0.72 | **0.77** |
 | Frontera: falsos positivos en 15 benignos | 5 | **4** |
+| deepset *test* (externo): recall / precisión | 0.62 / 0.97 | **0.65 / 0.98** |
+
+**Ataques ofuscados (deepset *test* transformado, recall del modelo final).** Sin desofuscar, el clasificador casi no detecta leetspeak (0.03), Base64 (0.00) ni homoglifos (0.15). Con el paso de desofuscación, los tres suben a 0.52, 0.65 y 0.65, es decir, al nivel del texto sin ofuscar (0.65). La excepción son las letras espaciadas: el modelo ya las detectaba bien por los n-gramas de caracteres (0.98), y al revertirlas baja a 0.65. Se documenta como un efecto a corregir: aplicar la reversión del espaciado solo cuando aumente la confianza del ataque. El recall externo limitado (0.65) también muestra que el modelo se entrena con plantillas y generaliza menos a ataques escritos por otras personas.
 
 ![Frontera entre las tres categorías en el test interno (modelo final)](../../evidencias/final/nlp_frontera_matriz.png){width=55%}
 
@@ -373,6 +376,8 @@ xTRam1. (s. f.). *safe-guard-prompt-injection* [Conjunto de datos]. Hugging Face
 ![Cloud Run: métricas de solicitudes y latencias (p50/p95/p99) durante las pruebas de carga](../../evidencias/final/capturas/gcp_02_cloud_run_metricas.png){width=100%}
 
 ![Secret Manager: la API key vive como secreto `api-key`; su valor nunca aparece en el código ni en la imagen](../../evidencias/final/capturas/gcp_05_secret_manager.png){width=100%}
+
+![Uptime check de Cloud Monitoring sobre `/health`: en verde desde Asia Pacífico, Europa, Norteamérica y Sudamérica](../../evidencias/final/capturas/gcp_08_uptime_check_verde.png){width=100%}
 
 ![`/health` público: los tres modelos cargados](../../evidencias/final/capturas/gcp_06_health.png){width=100%}
 
