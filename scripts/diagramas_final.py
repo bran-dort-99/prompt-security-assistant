@@ -37,7 +37,7 @@ def arquitectura():
     caja(ax, 15.8, 1.2, 3.6, 3.6, "Respuesta JSON\ncategoría · controles\nguardrails · evidencia\nplan + traza", BLANCO, tam=8)
     flecha(ax, (17.6, 8.6), (17.6, 4.8))
     flecha(ax, (15.8, 2.4), (9.2, 6.2), "respuesta + traza", desp=(0.2, -0.9))
-    ax.text(12.9, 1.0, "Cloud Logging · Uptime check /health\nmin-instances=1 en la ventana de calificación", ha="center", fontsize=7.5, color=AZUL, style="italic")
+    ax.text(12.9, 1.0, "Cloud Logging · métricas · /health\nmin-instances=1 en la ventana de calificación", ha="center", fontsize=7.5, color=AZUL, style="italic")
     ax.text(0.2, 0.2, "Desarrollo/respaldo: API local → Cloudflare Tunnel (trycloudflare.com) → Streamlit.  Código y despliegue: GitHub.", fontsize=8, color="#444")
     fig.tight_layout(pad=0.3); fig.savefig(SALIDA / "arquitectura_final.png", dpi=200); plt.close(fig)
 
