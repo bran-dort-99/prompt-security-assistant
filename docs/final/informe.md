@@ -379,7 +379,9 @@ xTRam1. (s. f.). *safe-guard-prompt-injection* [Conjunto de datos]. Hugging Face
 
 ![Streamlit Community Cloud: la app reporta «API en línea · final-1.0»](../../evidencias/final/capturas/gcp_07_streamlit_api_en_linea.png){width=100%}
 
-PENDIENTE_CAPTURAS_UPTIME_CLOUDFLARE
+![Cloudflare Tunnel (desarrollo y respaldo): la API local queda expuesta en una URL `trycloudflare.com` temporal y `/health` responde a través del túnel. Esa URL cambia en cada arranque y depende de que la máquina esté encendida, por eso producción usa Cloud Run](../../evidencias/final/capturas/cf_03_tunel_health_ok.png){width=100%}
+
+PENDIENTE_CAPTURA_UPTIME
 
 ## A.2 Casos de la aplicación
 
